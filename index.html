@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Yathindra Bolloju | DevOps Engineer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+      --chip-bg: #eff6ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    /* Top Profile Card */
+
+    .profile-card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .profile-main {
+      flex: 1;
+    }
+
+    .name {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .headline {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .location-row {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip-bg);
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-weight: 500;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .contact-link {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-link span.icon {
+      font-size: 16px;
+    }
+
+    .pill-btn {
+      border-radius: 999px;
+      border: 1px solid var(--primary);
+      padding: 6px 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      cursor: default;
+      font-weight: 500;
+    }
+
+    /* Layout: Sidebar + Main */
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .profile-actions {
+        align-items: flex-start;
+      }
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Cards */
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 18px 20px 20px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .card_title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .summary-text {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* Lists */
+
+    ul {
+      list-style: none;
+    }
+
+    .skill-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .skill-label {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 10px;
+      background: #f9fafb;
+      border-radius: 999px;
+      border: 1px solid #e5e7eb;
+      color: #374151;
+    }
+
+    .cert-list li,
+    .edu-list li {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .edu-title {
+      font-weight: 600;
+    }
+
+    .edu-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Experience + Projects */
+
+    .experience-item + .experience-item {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+    }
+
+    .exp-role {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .exp-company {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .exp-dates {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .exp-bullets {
+      margin-top: 6px;
+      padding-left: 16px;
+      font-size: 13px;
+    }
+
+    .exp-bullets li {
+      margin-bottom: 4px;
+      list-style: disc;
+    }
+
+    .project-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      margin-bottom: 6px;
+    }
+
+    .project-item + .project-item {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+
+    .project-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: #374151;
+    }
+
+    /* Footer-like note */
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <!-- Profile / Top Section -->
+    <section class="profile-card">
+      <div class="avatar">
+        YB
+      </div>
+
+      <div class="profile-main">
+        <div class="name">Yathindra Bolloju</div>
+        <div class="headline">DevOps Engineer</div>
+        <div class="location-row">
+          Hyderabad, India · 9618560664 ·
+          <a href="mailto:yathindrab17@gmail.com" style="color:inherit;">
+            yathindrab17@gmail.com
+          </a>
+        </div>
+        <p style="font-size: 14px; color: #374151; max-width: 700px;">
+          DevOps Engineer with 3 years of hands-on experience building scalable cloud infrastructure,
+          containerized workloads, and automated CI/CD pipelines. Skilled in AWS, Kubernetes, Helm,
+          Terraform, Ansible, and microservice deployments for Java and Python applications. Strong focus
+          on operational reliability, automation, and release velocity. Certified in AWS DevOps and Docker.
+        </p>
+
+        <div class="tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Helm</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Ansible</span>
+          <span class="tag">Docker</span>
+          <span class="tag">CI/CD</span>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a class="contact-link" href="mailto:yathindrab17@gmail.com">
+          <span class="icon">✉️</span><span>Contact</span>
+        </a>
+        <div class="pill-btn">Open to DevOps roles</div>
+      </div>
+    </section>
+
+    <!-- Main Layout -->
+    <section class="layout">
+      <!-- LEFT: Summary / Skills / Certs / Education -->
+      <div class="left-column">
+        <article class="card">
+          <h2 class="card_title">About</h2>
+          <p class="summary-text">
+            I help teams ship faster and more reliably by
+            automating infrastructure, standardizing deployments, and building
+            observability into microservices from day one.
+          </p>
+        </article>
+
+        <article class="card" style="margin-top: 14px;">
+          <h2 class="card_title">Core Technical Skills</h2>
+
+          <div class="skill-groups">
+            <div>
+              <div class="skill-label">Cloud</div>
+              <div class="skill-chips">
+                <span class="chip">AWS EC2</span>
+                <span class="chip">VPC</span>
+                <span class="chip">S3</span>
+                <span class="chip">IAM</span>
+                <span class="chip">Lambda</span>
+                <span class="chip">EKS</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">Containers & Orchestration</div>
+              <div class="skill-chips">
+                <span class="chip">Docker</span>
+                <span class="chip">Kubernetes</span>
+                <span class="chip">Helm Charts</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">CI/CD</div>
+              <div class="skill-chips">
+                <span class="chip">Jenkins</span>
+                <span class="chip">Git</span>
+                <span class="chip">GitHub CI/CD</span>
+                <span class="chip">GitLab CI</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">Infrastructure as Code</div>
+              <div class="skill-chips">
+                <span class="chip">Terraform (modules)</span>
+                <span class="chip">Ansible (playbooks &amp; roles)</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">Scripting & Automation</div>
+              <div class="skill-chips">
+                <span class="chip">Shell</span>
+                <span class="chip">Python</span>
+                <span class="chip">Golang</span>
+                <span class="chip">YAML</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">Monitoring & Observability</div>
+              <div class="skill-chips">
+                <span class="chip">Prometheus</span>
+                <span class="chip">Grafana</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="skill-label">DevOps Practices</div>
+              <div class="skill-chips">
+                <span class="chip">Microservices architecture</span>
+                <span class="chip">GitOps</span>
+                <span class="chip">Rollback strategies</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="margin-top: 14px;">
+          <h2 class="card_title">Certifications</h2>
+          <ul class="cert-list">
+            <li>AWS Certified DevOps Engineer</li>
+            <li>Docker for DevOps — Certified</li>
+          </ul>
+        </article>
+
+        <article class="card" style="margin-top: 14px;">
+          <h2 class="card_title">Education</h2>
+          <ul class="edu-list">
+            <li>
+              <div class="edu-title">
+                B.Tech — KG Reddy College of Engineering and Technology (JNTU)
+              </div>
+              <div class="edu-meta">
+                CGPA: 7.04 · 2023
+              </div>
+            </li>
+            <li>
+              <div class="edu-title">
+                Diploma — GPT Polytechnic Shivampet (SBTET)
+              </div>
+              <div class="edu-meta">
+                CGPA: 7.58 · 2020
+              </div>
+            </li>
+            <li>
+              <div class="edu-title">
+                SSC — Twinkle Star High School
+              </div>
+              <div class="edu-meta">
+                CGPA: 9.20 · 2017
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- RIGHT: Experience / Projects -->
+      <div class="right-column">
+        <article class="card">
+          <h2 class="card_title">Experience</h2>
+
+          <!-- Freelance -->
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Freelance DevOps Engineer</div>
+                <div class="exp-company">Remote</div>
+              </div>
+              <div class="exp-dates">Aug 2025 - Present</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Designed and deployed AWS infrastructure (EC2, VPC, IAM, S3, Lambda, EKS).</li>
+              <li>Automated provisioning using Terraform and Ansible, reducing manual setup by ~70%.</li>
+              <li>Containerized Java and Python microservices and deployed them on Kubernetes.</li>
+              <li>Implemented Helm Charts for reusable, multi-environment deployments.</li>
+              <li>Built CI/CD pipelines using Jenkins, Git, Docker, and Kubernetes.</li>
+              <li>Set up Prometheus &amp; Grafana for monitoring, alerting, and troubleshooting.</li>
+            </ul>
+          </div>
+
+          <!-- Capital Plus -->
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Associate</div>
+                <div class="exp-company">Capital Plus · Hyderabad</div>
+              </div>
+              <div class="exp-dates">Jun 2024 – July 2025</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Managed operational workflows and client coordination.</li>
+              <li>Continued delivering DevOps automation and freelance technical projects in parallel.</li>
+            </ul>
+          </div>
+
+          <!-- Kenra Technology -->
+          <div class="experience-item">
+            <div class="exp-header">
+              <div>
+                <div class="exp-role">Associate Engineer (Intern)</div>
+                <div class="exp-company">Kenra Technology LLP · Hyderabad</div>
+              </div>
+              <div class="exp-dates">Mar 2023 – Jun 2024</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Supported operations and documentation for internal projects.</li>
+              <li>Pursued DevOps-focused automation and infrastructure work alongside primary role.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card" style="margin-top: 14px;">
+          <h2 class="card_title">Project Highlights</h2>
+
+          <div class="project-item">
+            <div class="project-badge">Microservices on AWS EKS</div>
+            <div class="project-desc">
+              Deployed Java and Python workloads on AWS EKS using Helm-based templating, ingress routing,
+              and RBAC to standardize microservice deployments across environments.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-badge">Infrastructure Automation</div>
+            <div class="project-desc">
+              Designed Terraform modules for VPC, networking, security groups, and compute, with Ansible
+              used for system configuration to ensure repeatable, consistent environments.
+            </div>
+          </div>
+
+          <div class="project-item">
+            <div class="project-badge">CI/CD Pipelines</div>
+            <div class="project-desc">
+              Automated build → test → containerization → rollout using Jenkins, with versioning and
+              rollback strategies built into the deployment process.
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Built as a portfolio-style version of LinkedIn experience for Yathindra Bolloju.
+    </div>
+  </main>
+</body>
+</html>
